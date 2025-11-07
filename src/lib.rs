@@ -307,6 +307,11 @@ impl<'a> ControlFunction<'a> {
         }
     }
 
+    /// Views the underlying raw string.
+    pub fn as_str(&self) -> &'a str {
+        self.value
+    }
+
     /// Creates a new control function representing a control sequence that is declared as private use.
     ///
     /// These functions are not standardized and their function is unknown.
@@ -439,11 +444,11 @@ pub mod explain;
 
 #[cfg(test)]
 mod tests {
+    use crate::ControlFunctionType;
     use crate::c0::{BEL, ESC};
     use crate::c1::CSI;
     use crate::control_sequences::CNL;
     use crate::independent_control_functions::INT;
-    use crate::ControlFunctionType;
 
     /// Test the debug format of [`ControlFunctionType`].
     #[test]
